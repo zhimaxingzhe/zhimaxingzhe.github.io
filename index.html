@@ -1,165 +1,42 @@
----
-layout: default
----
-
-<div class="page clearfix" index>
-    <div class="left">
-        <h1>知码行者的博客</h1>
-        <br/>
-        <small style="font-family:行楷">争名夺利几时休？早起迟眠不自由！<br/>
-          骑着驴骡思骏马，官居宰相望王侯。<br/>
-          只愁衣食耽劳碌，何怕阎君就取勾？<br/>
-          继子荫孙图富贵，更无一个肯回头！<br/>
-          人生艰苦得百年，总有甘甜入心喉。</small>
-        <hr>
-        <ul>
-            {% for post in paginator.posts %}
-              <li>
-                <h2>
-                  <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-                </h2>
-                <div class="label">
-                    <div class="label-card">
-                        <i class="fa fa-calendar"></i>{{ post.date | date: "%F" }}
-                    </div>
-                    <div class="label-card">
-                        {% if post.author %}<i class="fa fa-user"></i>{{ post.author }}
-                        {% endif %}
-                    </div>
-                    <div class="label-card">
-                        {% if page.meta %}<i class="fa fa-key"></i>{{ page.meta }}  {% endif %}
-                    </div>
-
-                    <div class="label-card">
-                    {% include category.html %}
-                    </div>
-
-                    <div class="label-card">
-                    {% include tag.html %}
-                    </div>
-                </div>
-                <div class="excerpt">
-                    {{post.excerpt}}
-                </div>
-                <div class="read-all">
-                    <a  href="{{ post.url | prepend: site.baseurl }}"><i class="fa fa-newspaper-o"></i>Read All</a>
-                </div>
-                <hr>
-              </li>
-            {% endfor %}
-        </ul>
-
-
-
-        <!-- Pagination links -->
-        <div class="pagination">
-          {% if paginator.previous_page %}
-            <a href="/index.html" class="previous"><i class="fa fa-angle-double-left"></i></a>
-            <a href="{{ paginator.previous_page_path | prepend: site.baseurl }}" class="previous"><i class="fa fa-angle-left"></i></a>
-          {% else %}
-            <span class="previous disable"><i class="fa fa-angle-double-left"></i></span>
-            <span class="previous disable"><i class="fa fa-angle-left"></i></span>
-          {% endif %}
-          <span class="page_number ">{{ paginator.page }}/{{ paginator.total_pages }}</span>
-          {% if paginator.next_page %}
-            <a href="{{ paginator.next_page_path }}" class="next"><i class="fa fa-angle-right"></i></a>
-            <a href="{{ site.baseurl }}/page{{ paginator.total_pages }}" class="next"><i class="fa fa-angle-double-right"></i></a>
-          {% else %}
-            <span class="next disable"><i class="fa fa-angle-right"></i></span>
-            <span class="next disable"><i class="fa fa-angle-double-right"></i></span>
-          {% endif %}
-        </div>
-    </div>
-    <!-- <button class="anchor"><i class="fa fa-anchor"></i></button> -->
-    <div class="right">
-        <div class="wrap">
-            <div class="side">
-                <div>
-                    <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
-                    Recent Posts
-                </div>
-                <ul class="content-ul" recent>
-                    {% for post in site.posts offset: 0 limit: 10  %}
-                        <li><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></li>
-                    {% endfor %}
-                </ul>
-            </div>
-
-            <!-- Content -->
-            <div class="side ">
-                <div>
-                    <i class="fa fa-th-list"></i>
-                    Categories
-                </div>
-                <ul class="content-ul" cate>
-                    {% for category in site.categories %}
-                    <li>
-                        <a href="{{ root_url }}/{{ site.category_dir }}#{{ category | first }}" class="categories-list-item" cate="{{ category | first }}">
-                            <span class="name">
-                                {{ category | first }}
-                            </span>
-                            <span class="badge">{{ category | last | size }}</span>
-                        </a>
-                    </li>
-                    {% endfor %}
-                </ul>
-            </div>
-            <!-- 其他div框放到这里 -->
-            <div class="side">
-                <div>
-                    <i class="fa fa-tags"></i>
-                    Tags
-                </div>
-                <div class="tags-cloud">
-                    {% assign first = site.tags.first %}
-                    {% assign max = first[1].size %}
-                    {% assign min = max %}
-                    {% for tag in site.tags offset:1 %}
-                      {% if tag[1].size > max %}
-                        {% assign max = tag[1].size %}
-                      {% elsif tag[1].size < min %}
-                        {% assign min = tag[1].size %}
-                      {% endif %}
-                    {% endfor %}
-
-                    {% if max == min %}
-                        {% assign diff = 1 %}
-                    {% else %}
-                        {% assign diff = max | minus: min %}
-                    {% endif %}
-
-                    {% for tag in site.tags %}
-                      {% assign temp = tag[1].size | minus: min | times: 36 | divided_by: diff %}
-                      {% assign base = temp | divided_by: 4 %}
-                      {% assign remain = temp | modulo: 4 %}
-                      {% if remain == 0 %}
-                        {% assign size = base | plus: 9 %}
-                      {% elsif remain == 1 or remain == 2 %}
-                        {% assign size = base | plus: 9 | append: '.5' %}
-                      {% else %}
-                        {% assign size = base | plus: 10 %}
-                      {% endif %}
-                      {% if remain == 0 or remain == 1 %}
-                        {% assign color = 9 | minus: base %}
-                      {% else %}
-                        {% assign color = 8 | minus: base %}
-                      {% endif %}
-                      <a href="{{ root_url }}/{{ site.tag_dir }}#{{ tag[0] }}" style="font-size: {{ size }}pt; color: #{{ color }}{{ color }}{{ color }};">{{ tag[0] }}</a>
-                    {% endfor %}
-                </div>
-            </div>
-
-            <!-- <div class="side">
-                <div>
-                    <i class="fa fa-external-link"></i>
-                    Links
-                </div>
-                <ul  class="content-ul">
-
-                </ul>
-            </div> -->
-        </div>
-    </div>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知码行者 · 技术博客</title>
+<meta name="description" content="用交互图解理解机器学习，记录 Java、分布式系统与软件工程实践。"><meta name="author" content="知码行者"><meta name="robots" content="index,follow">
+<link rel="canonical" href="https://zhimaxingzhe.github.io/"><meta property="og:url" content="https://zhimaxingzhe.github.io/">
+<meta property="og:type" content="website"><meta property="og:title" content="知码行者 · 技术博客">
+<meta property="og:description" content="用交互图解理解机器学习，记录 Java、分布式系统与软件工程实践。"><meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/css/reader.css"></head>
+<body class="portal">
+<header><div class="shell"><a class="word" href="/"><svg viewBox="0 0 38 38" width="32" height="32" aria-hidden="true"><path fill="#302480" d="m1 25 18-9 18 9-18 10Z"/><path fill="#9386fa" stroke="white" stroke-width="2" d="m1 18 18-9 18 9-18 10Z"/><path fill="#5846d7" stroke="white" stroke-width="2" d="m1 11 18-9 18 9-18 10Z"/></svg>知码行者</a>
+<nav><a href="#articles">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav></div></header>
+<main class="shell">
+<section class="feature"><div><small>深入浅出 LLM　 /　 交互读本</small>
+<h1><em>Transformer</em><br>怎样生成译文？</h1>
+<p>把「Transformer is powerful.」译成中文。看看模型怎样选出「强」，再亲手训练一个小模型。</p>
+<a class="start" href="/posts/transformer.html">开始阅读　→</a>
 </div>
-<!-- <script src="{{ "/js/scroll.min.js " | prepend: site.baseurl }}" charset="utf-8"></script> -->
-<!-- <script src="{{ "/js/pageContent.js " | prepend: site.baseurl }}" charset="utf-8"></script> -->
+<aside><small>模型训练　 /　 快照对比</small><h2>「很」后面会写什么？</h2>
+<div class="steps" aria-label="训练步数"><button aria-pressed="true">40 步</button><button aria-pressed="false">80 步</button><button aria-pressed="false">140 步</button></div>
+<div id="bars"><div>强<i><b></b></i><output></output></div><div>快<i><b></b></i><output></output></div><div>有<i><b></b></i><output></output></div></div>
+<p aria-live="polite" id="answer"></p><small>同一训练句 · 仅列出三个候选字</small></aside></section>
+<section id="articles"><h2>技术文章</h2><div class="subnav"><a href="/category/">分类</a><a href="/tag/">标签</a><a href="/collections/">收藏</a><a href="/demo/">作品</a></div>
+<a class="row" href="/2023/02/25/Jgit-pull-or-push-remote-hung-up-unexpectedly-%E7%9A%84%E8%A7%A3%E5%86%B3/"><time>2023.02.25</time><strong>Jgit pull or push remote hung up unexpectedly 的解决</strong><span>↗</span></a>
+<a class="row" href="/2023/02/02/Java%E9%80%9A%E8%BF%87JGit%E6%93%8D%E4%BD%9CGit%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/"><time>2023.02.02</time><strong>Java通过JGit操作Git的使用方法</strong><span>↗</span></a>
+<a class="row" href="/2023/01/26/%E6%B6%88%E6%81%AF%E4%B8%AD%E9%97%B4%E4%BB%B6%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86-%E4%BB%8ERabbitMQ-RocketMQ-Kafka%E5%88%B0Pulsar/"><time>2023.01.26</time><strong>消息中间件基础知识-从RabbitMQ、RocketMQ、Kafka到Pulsar</strong><span>↗</span></a>
+<a class="row" href="/2023/01/24/%E5%A6%82%E4%BD%95%E6%8E%A5%E6%89%8B%E5%88%AB%E4%BA%BA%E7%9A%84%E7%B3%BB%E7%BB%9F-%E9%81%97%E7%95%99%E7%B3%BB%E7%BB%9F%E9%87%8D%E5%BB%BA%E4%B9%8B%E9%81%93%E6%B3%95%E6%9C%AF%E5%99%A8%E5%8A%BF%E5%BF%97/"><time>2023.01.24</time><strong>如何接手别人的系统-遗留系统重建的道法术器势志（万字长文）</strong><span>↗</span></a>
+<a class="row" href="/2023/01/23/myblog-tutorial/"><time>2023.01.23</time><strong>github博客搭建</strong><span>↗</span></a>
+</section></main>
+<footer class="shell"><span>知码行者　 /　 ZhiMaXingZhe</span><a href="https://github.com/zhimaxingzhe">GitHub ↗</a></footer>
+<script>
+const data=[[34.59266602559057, 27.2561076229933, 31.321293327977966, "强大"], [31.53240027544783, 38.62846581471723, 28.520030010945064, "快"], [98.668148031937, 0.10534958850007703, 0.457230990529373, "强大"]];
+const steps=document.querySelectorAll('.steps button');
+function show(i){
+ steps.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ document.querySelectorAll('#bars div').forEach((row,j)=>{
+ const v=data[i][j];row.querySelector('b').style.width=v+'%';
+ row.querySelector('output').textContent=v.toFixed(2)+'%';
+ });
+ document.querySelector('#answer').textContent='贪心译文　Transformer 很'+data[i][3]+'。';
+}
+steps.forEach((b,i)=>b.onclick=()=>show(i));show(0)
+</script></body></html>

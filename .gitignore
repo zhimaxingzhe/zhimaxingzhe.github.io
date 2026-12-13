@@ -5,3 +5,6 @@ _site
 .vscode
 .idea
 .DS_Store
+*.zip
+*.log
+node_modules/
